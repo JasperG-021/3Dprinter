@@ -1,26 +1,29 @@
+"""生成双螺旋形G-Code。"""
+
 import math
 
-x_min = 40.0             # 热床左下角 X 坐标 (mm)
-y_min = 40.0             # 热床左下角 Y 坐标 (mm)
-x_max = 133.0            # 热床右上角 X 坐标 (mm)
-y_max = 135.0            # 热床右上角 Y 坐标 (mm)
+x_min = 37.0             # 热床左下角 X 坐标 (mm)
+y_min = 44.0             # 热床左下角 Y 坐标 (mm)
+x_max = 137.0            # 热床右上角 X 坐标 (mm)
+y_max = 136.0            # 热床右上角 Y 坐标 (mm)
+
+safe_z=60.0          # 进退场避障安全高度 (mm)
 
 output_file="bifilar_heater_test_concave.gcode"
 
-safe_z=90.0          # 进退场避障安全高度 (mm)
 def generate_bifilar_spiral_gcode(
     center_x=(x_min + x_max) / 2.0,       # 线圈中心在热床上的 X 坐标 (mm)
     center_y=(y_min + y_max) / 2.0,       # 线圈中心在热床上的 Y 坐标 (mm)
     spacing_d=2.0,        # 相邻两根线的中心间距 d (mm) = 笔宽 + 安全间隙
-    turns=3.5,            # 入程旋转圈数 N (至少 0.75；回程少半圈)
+    turns=7.5,            # 入程旋转圈数 N (至少 0.75；回程少半圈)
     step_length=1.0,      # 离散步长 (mm)：每 1mm 生成一个 G1 点，适配曲面与匀速
     lead_length=8.0,      # 最外圈正负极引出脚的长度 (mm)，方便夹鳄鱼夹
     # --- 打印机高度与速度参数 ---
     pen_up_z=5.0,         # 局部提笔高度 (mm)
-    pen_down_z=-0.5,       # 落笔高度 (mm) -> ⚠️ 首次测试设为 +2.0 悬空观察，实画改为 0.0 或 -2.0
+    pen_down_z=-1.0,       # 落笔高度 (mm) -> ⚠️ 首次测试设为 +2.0 悬空观察，实画改为 0.0 或 -2.0
     travel_speed=3000,    # 空移速度 (mm/min)
     plunge_speed=400,     # 落笔速度 (mm/min)
-    draw_speed=400,       # 画线速度 (mm/min)
+    draw_speed=250,       # 画线速度 (mm/min)
     load_mesh=False,      # 是否在开头自动载入 Klipper 的 default heightmap
     center_arc_radius=1,  # 中心 S 弯的半圆半径 (mm)
 ):

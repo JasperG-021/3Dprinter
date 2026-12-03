@@ -2,28 +2,28 @@
 
 import math
 
-x_min = 40.0             # 热床左下角 X 坐标 (mm)
-y_min = 40.0             # 热床左下角 Y 坐标 (mm)
-x_max = 133.0            # 热床右上角 X 坐标 (mm)
-y_max = 135.0            # 热床右上角 Y 坐标 (mm)
+x_min = 37.0             # 热床左下角 X 坐标 (mm)
+y_min = 44.0             # 热床左下角 Y 坐标 (mm)
+x_max = 137.0            # 热床右上角 X 坐标 (mm)
+y_max = 136.0            # 热床右上角 Y 坐标 (mm)
 
-safe_z=90.0        # 全局避障高度 (mm)
+safe_z=60.0        # 全局避障高度 (mm)
 
-output_file="serpentine_heater_test_concave.gcode"
+output_file="gcode_result/serpentine_heater_test_concave.gcode"
 
 def generate_serpentine_gcode(
     center_x=(x_min + x_max) / 2.0,  # 不含引线的蛇形主体中心 X (mm)
     center_y=(y_min + y_max) / 2.0,  # 不含引线的蛇形主体中心 Y (mm)
     spacing_d=2.0,       # 相邻平行直线的中心间距 (mm)
-    trace_width=50.0,    # 每行直线段长度，即旋转前的主体宽度 (mm)
-    rows=16,            # 平行直线数量；偶数时两端在同侧，奇数时在相对两侧
+    trace_width=70.0,    # 每行直线段长度，即旋转前的主体宽度 (mm)
+    rows=12,            # 平行直线数量；偶数时两端在同侧，奇数时在相对两侧
     step_length=1.0,    # 最大采样步长 (mm)，各直角顶点均保留
     lead_length=8.0,    # 首尾各自向主体外侧延伸的引线长度 (mm)
     pen_up_z=5.0,       # 局部提笔高度 (mm)
-    pen_down_z=-0.5,    # 落笔高度 (mm)，实画时按实际笔尖高度调整
+    pen_down_z=0.0,    # 落笔高度 (mm)，实画时按实际笔尖高度调整
     travel_speed=3000,  # 空移速度 (mm/min)
     plunge_speed=400,   # 落笔速度 (mm/min)
-    draw_speed=400,     # 画线速度 (mm/min)
+    draw_speed=250,     # 画线速度 (mm/min)
     load_mesh=False,    # 是否载入 Klipper 的 default heightmap
     rotation_deg=0.0,   # 绕主体中心逆时针旋转角度；90 度为竖向折返
 ):
